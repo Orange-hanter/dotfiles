@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# update-all — pull dotfiles and rebuild tools
+set -euo pipefail
+
+DOTFILES_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+
+echo "Updating dotfiles..."
+cd "$DOTFILES_DIR"
+git pull --rebase --autostash
+
+echo "Rebuilding sshm..."
+(cd tools/sshm && go build -ldflags="-s -w" -o ~/.local/bin/sshm .)
+
+echo "Done."
