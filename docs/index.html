@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dotfiles — гайд</title>
+<style>
+/* ─── Catppuccin Mocha ───────────────────────────────────────────────────── */
+:root {
+  --crust:   #11111b;
+  --mantle:  #181825;
+  --base:    #1e1e2e;
+  --surface0:#313244;
+  --surface1:#45475a;
+  --surface2:#585b70;
+  --overlay0:#6c7086;
+  --overlay1:#7f849c;
+  --subtext0:#a6adc8;
+  --subtext1:#bac2de;
+  --text:    #cdd6f4;
+  --lavender:#b4befe;
+  --blue:    #89b4fa;
+  --sapphire:#74c7ec;
+  --sky:     #89dceb;
+  --teal:    #94e2d5;
+  --green:   #a6e3a1;
+  --yellow:  #f9e2af;
+  --peach:   #fab387;
+  --maroon:  #eba0ac;
+  --red:     #f38ba8;
+  --mauve:   #cba6f7;
+  --pink:    #f5c2e7;
+  --flamingo:#f2cdcd;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--base);
+  color: var(--text);
+  line-height: 1.7;
+  display: flex;
+}
+
+/* ─── Sidebar ────────────────────────────────────────────────────────────── */
+.sidebar {
+  position: fixed;
+  top: 0; left: 0;
+  width: 240px;
+  height: 100vh;
+  background: var(--mantle);
+  border-right: 1px solid var(--surface0);
+  overflow-y: auto;
+  padding: 1.5rem 0;
+  z-index: 100;
+}
+
+.sidebar-logo {
+  padding: 0 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--surface0);
+  margin-bottom: 1rem;
+}
+
+.sidebar-logo h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--mauve);
+  letter-spacing: -0.02em;
+}
+
+.sidebar-logo span {
+  font-size: 0.75rem;
+  color: var(--overlay0);
+}
+
+.nav-section {
+  padding: 0.25rem 0;
+}
+
+.nav-section-title {
+  padding: 0.5rem 1.25rem 0.25rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--overlay0);
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1.25rem;
+  color: var(--subtext0);
+  text-decoration: none;
+  font-size: 0.875rem;
+  border-left: 2px solid transparent;
+  transition: all 0.15s;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--text);
+  background: var(--surface0);
+  border-left-color: var(--mauve);
+}
+
+.nav-link .icon { font-size: 0.9rem; width: 16px; text-align: center; }
+
+/* ─── Main content ───────────────────────────────────────────────────────── */
+.main {
+  margin-left: 240px;
+  flex: 1;
+  min-height: 100vh;
+}
+
+/* ─── Hero ───────────────────────────────────────────────────────────────── */
+.hero {
+  background: linear-gradient(135deg, var(--mantle) 0%, var(--crust) 100%);
+  border-bottom: 1px solid var(--surface0);
+  padding: 5rem 4rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(203,166,247,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(203,166,247,0.1);
+  border: 1px solid rgba(203,166,247,0.2);
+  color: var(--mauve);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.75rem;
+  border-radius: 100px;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, var(--text), var(--mauve));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero p {
+  font-size: 1.125rem;
+  color: var(--subtext1);
+  max-width: 540px;
+  margin-bottom: 2rem;
+}
+
+.hero-install {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--surface0);
+  border: 1px solid var(--surface1);
+  border-radius: 12px;
+  padding: 0.875rem 1.25rem;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 0.9rem;
+  color: var(--green);
+  position: relative;
+  max-width: 100%;
+}
+
+.hero-install .prompt { color: var(--mauve); user-select: none; }
+
+.hero-stats {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+}
+
+.stat { display: flex; flex-direction: column; }
+.stat-num {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--mauve);
+  letter-spacing: -0.04em;
+}
+.stat-label { font-size: 0.8rem; color: var(--overlay1); }
+
+/* ─── Content sections ───────────────────────────────────────────────────── */
+.content {
+  padding: 0 4rem 6rem;
+  max-width: 900px;
+}
+
+section {
+  padding-top: 4rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.section-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--surface0);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 2rem 0 0.75rem;
+}
+
+h4 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--mauve);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 1.5rem 0 0.5rem;
+}
+
+p { color: var(--subtext1); margin-bottom: 1rem; }
+
+.lead {
+  font-size: 1rem;
+  color: var(--subtext0);
+  margin-bottom: 1.5rem;
+}
+
+/* ─── Code blocks ────────────────────────────────────────────────────────── */
+.code-block {
+  background: var(--mantle);
+  border: 1px solid var(--surface0);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 1rem 0 1.5rem;
+  position: relative;
+}
+
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1rem;
+  background: var(--crust);
+  border-bottom: 1px solid var(--surface0);
+}
+
+.code-dots {
+  display: flex;
+  gap: 6px;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.dot-red    { background: #ff5f57; }
+.dot-yellow { background: #febc2e; }
+.dot-green  { background: #28c840; }
+
+.code-label {
+  font-size: 0.72rem;
+  color: var(--overlay0);
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.05em;
+}
+
+.copy-btn {
+  background: var(--surface0);
+  border: 1px solid var(--surface1);
+  color: var(--subtext0);
+  font-size: 0.72rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.copy-btn:hover { background: var(--surface1); color: var(--text); }
+.copy-btn.copied { color: var(--green); border-color: var(--green); }
+
+pre {
+  padding: 1.25rem 1.25rem;
+  overflow-x: auto;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+
+/* Syntax colors */
+.c  { color: var(--overlay1); font-style: italic; }  /* comment */
+.s  { color: var(--green); }                          /* string */
+.k  { color: var(--mauve); }                          /* keyword */
+.f  { color: var(--blue); }                           /* function */
+.p  { color: var(--pink); }                           /* punctuation */
+.n  { color: var(--peach); }                          /* number/name */
+.kw { color: var(--sky); }                            /* flag/option */
+.hl { color: var(--yellow); }                         /* highlight */
+.ok { color: var(--green); }                          /* success */
+.er { color: var(--red); }                            /* error */
+.pr { color: var(--mauve); }                          /* prompt */
+.cm { color: var(--teal); }                           /* command */
+
+code {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 0.82em;
+  background: var(--surface0);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  color: var(--mauve);
+}
+
+/* ─── Cards ──────────────────────────────────────────────────────────────── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.card {
+  background: var(--mantle);
+  border: 1px solid var(--surface0);
+  border-radius: 10px;
+  padding: 1rem;
+  transition: border-color 0.15s;
+}
+
+.card:hover { border-color: var(--surface1); }
+.card-icon { font-size: 1.25rem; margin-bottom: 0.5rem; }
+.card-title { font-size: 0.85rem; font-weight: 600; color: var(--text); margin-bottom: 0.25rem; }
+.card-desc { font-size: 0.78rem; color: var(--overlay1); line-height: 1.4; }
+
+/* ─── Key bindings table ─────────────────────────────────────────────────── */
+.keybind-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0 1.5rem;
+  font-size: 0.875rem;
+}
+
+.keybind-table th {
+  text-align: left;
+  padding: 0.6rem 0.875rem;
+  background: var(--crust);
+  color: var(--overlay1);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+.keybind-table td {
+  padding: 0.55rem 0.875rem;
+  border-bottom: 1px solid var(--surface0);
+  color: var(--subtext1);
+}
+
+.keybind-table tr:last-child td { border-bottom: none; }
+.keybind-table tr:hover td { background: var(--surface0); }
+
+.keybind-table td:first-child {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+kbd {
+  display: inline-block;
+  background: var(--surface0);
+  border: 1px solid var(--surface1);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 0.1em 0.45em;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78em;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+/* ─── Callouts ───────────────────────────────────────────────────────────── */
+.callout {
+  display: flex;
+  gap: 0.875rem;
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  margin: 1rem 0 1.5rem;
+  font-size: 0.875rem;
+}
+
+.callout-tip  { background: rgba(166,227,161,0.07); border: 1px solid rgba(166,227,161,0.15); }
+.callout-warn { background: rgba(249,226,175,0.07); border: 1px solid rgba(249,226,175,0.15); }
+.callout-info { background: rgba(137,180,250,0.07); border: 1px solid rgba(137,180,250,0.15); }
+
+.callout-icon { font-size: 1rem; flex-shrink: 0; margin-top: 0.1rem; }
+.callout-body { color: var(--subtext1); line-height: 1.6; }
+.callout-body strong { color: var(--text); }
+
+/* ─── Exercises ──────────────────────────────────────────────────────────── */
+.exercise {
+  background: var(--mantle);
+  border: 1px solid var(--surface0);
+  border-left: 3px solid var(--mauve);
+  border-radius: 0 10px 10px 0;
+  margin: 1rem 0;
+  overflow: hidden;
+}
+
+.exercise-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1.25rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s;
+}
+
+.exercise-header:hover { background: var(--surface0); }
+
+.exercise-num {
+  width: 26px;
+  height: 26px;
+  background: rgba(203,166,247,0.15);
+  color: var(--mauve);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.exercise-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  flex: 1;
+}
+
+.exercise-chevron {
+  color: var(--overlay0);
+  font-size: 0.75rem;
+  transition: transform 0.2s;
+}
+
+.exercise.open .exercise-chevron { transform: rotate(180deg); }
+
+.exercise-body {
+  display: none;
+  padding: 0 1.25rem 1.25rem;
+}
+
+.exercise.open .exercise-body { display: block; }
+
+.exercise-task {
+  font-size: 0.875rem;
+  color: var(--subtext1);
+  margin-bottom: 0.75rem;
+}
+
+.hint-btn {
+  background: none;
+  border: 1px solid var(--surface1);
+  color: var(--overlay1);
+  font-size: 0.78rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+  margin-bottom: 0.75rem;
+}
+.hint-btn:hover { background: var(--surface0); color: var(--text); }
+
+.hint {
+  display: none;
+  background: rgba(137,180,250,0.05);
+  border: 1px solid rgba(137,180,250,0.1);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 0.8rem;
+  color: var(--subtext0);
+  margin-bottom: 0.75rem;
+}
+.hint.visible { display: block; }
+
+/* ─── Steps ──────────────────────────────────────────────────────────────── */
+.steps {
+  counter-reset: step;
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 1.5rem;
+}
+
+.step {
+  counter-increment: step;
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.step::before {
+  content: counter(step);
+  width: 28px;
+  height: 28px;
+  background: rgba(203,166,247,0.1);
+  border: 1px solid rgba(203,166,247,0.2);
+  color: var(--mauve);
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.step-content { flex: 1; }
+.step-content strong { color: var(--text); font-size: 0.9rem; display: block; margin-bottom: 0.25rem; }
+.step-content p { font-size: 0.85rem; color: var(--subtext1); margin: 0; }
+
+/* ─── Divider ────────────────────────────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: var(--surface0);
+  margin: 0 0 0;
+}
+
+/* ─── Tag chips ──────────────────────────────────────────────────────────── */
+.tag {
+  display: inline-block;
+  background: var(--surface0);
+  color: var(--teal);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--surface1); border-radius: 3px; }
+
+/* ─── Progress bar ───────────────────────────────────────────────────────── */
+.progress-bar {
+  position: fixed;
+  top: 0; left: 240px; right: 0;
+  height: 2px;
+  background: var(--surface0);
+  z-index: 200;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--mauve), var(--blue));
+  width: 0%;
+  transition: width 0.1s;
+}
+
+/* ─── Terminal animation ─────────────────────────────────────────────────── */
+.terminal {
+  background: var(--crust);
+  border: 1px solid var(--surface0);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 1.5rem 0;
+}
+
+.terminal-bar {
+  background: var(--mantle);
+  padding: 0.6rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--surface0);
+}
+
+.terminal-title {
+  flex: 1;
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--overlay0);
+}
+
+.terminal-body {
+  padding: 1.25rem;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 0.82rem;
+  line-height: 1.7;
+  min-height: 160px;
+}
+
+.t-line { display: block; }
+.t-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 14px;
+  background: var(--mauve);
+  border-radius: 1px;
+  animation: blink 1.2s step-end infinite;
+  vertical-align: middle;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ─── sshm TUI preview ───────────────────────────────────────────────────── */
+.tui-preview {
+  background: var(--crust);
+  border: 1px solid var(--surface0);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 1rem 0 1.5rem;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 0.82rem;
+}
+
+.tui-header {
+  background: var(--mauve);
+  color: var(--crust);
+  padding: 0.3rem 1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.tui-body {
+  display: flex;
+  min-height: 220px;
+}
+
+.tui-list {
+  width: 38%;
+  border-right: 1px solid var(--surface0);
+  padding: 0.5rem 0;
+}
+
+.tui-item {
+  padding: 0.4rem 0.875rem;
+  cursor: default;
+}
+
+.tui-item.selected {
+  background: var(--surface0);
+  border-left: 2px solid var(--blue);
+}
+
+.tui-item-name { color: var(--text); font-weight: 600; font-size: 0.82rem; }
+.tui-item-sub  { color: var(--overlay1); font-size: 0.75rem; }
+
+.tui-detail {
+  flex: 1;
+  padding: 0.875rem 1.25rem;
+}
+
+.tui-detail-title { color: var(--blue); font-weight: 700; margin-bottom: 0.75rem; font-size: 0.9rem; }
+.tui-field { display: flex; gap: 0.75rem; margin-bottom: 0.3rem; font-size: 0.8rem; }
+.tui-label { color: var(--mauve); font-weight: 600; min-width: 70px; }
+.tui-val   { color: var(--text); }
+.tui-dim   { color: var(--overlay0); }
+
+.tui-footer {
+  background: var(--surface0);
+  padding: 0.3rem 0.875rem;
+  color: var(--overlay1);
+  font-size: 0.75rem;
+  display: flex;
+  gap: 1.25rem;
+}
+
+.tui-key { color: var(--pink); font-weight: 600; }
+
+/* ─── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); }
+  .main { margin-left: 0; }
+  .progress-bar { left: 0; }
+  .hero { padding: 3rem 1.5rem 2rem; }
+  .hero h1 { font-size: 2rem; }
+  .content { padding: 0 1.5rem 4rem; }
+  .hero-stats { gap: 1.5rem; }
+  .card-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Progress bar -->
+<div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+
+<!-- ─── Sidebar ──────────────────────────────────────────────────────────── -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <h2>dotfiles</h2>
+    <span>Developer Environment Guide</span>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Начало</div>
+    <a href="#intro"   class="nav-link"><span class="icon">🏠</span>Введение</a>
+    <a href="#install" class="nav-link"><span class="icon">⚡</span>Установка</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Конфиги</div>
+    <a href="#nvim"  class="nav-link"><span class="icon">📝</span>Neovim</a>
+    <a href="#zsh"   class="nav-link"><span class="icon">🐚</span>Zsh</a>
+    <a href="#tmux"  class="nav-link"><span class="icon">🖥</span>Tmux</a>
+    <a href="#git"   class="nav-link"><span class="icon">🌿</span>Git</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">SSH Manager</div>
+    <a href="#sshm-intro"     class="nav-link"><span class="icon">🔑</span>Что такое sshm</a>
+    <a href="#sshm-add"       class="nav-link"><span class="icon">➕</span>Добавление аккаунта</a>
+    <a href="#sshm-keys"      class="nav-link"><span class="icon">🗝</span>Работа с ключами</a>
+    <a href="#sshm-connect"   class="nav-link"><span class="icon">🔌</span>Подключение</a>
+    <a href="#sshm-agent"     class="nav-link"><span class="icon">👤</span>SSH Agent</a>
+    <a href="#sshm-tui"       class="nav-link"><span class="icon">🎨</span>TUI интерфейс</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-title">Практика</div>
+    <a href="#exercises" class="nav-link"><span class="icon">💪</span>Упражнения</a>
+    <a href="#cheatsheet" class="nav-link"><span class="icon">📋</span>Шпаргалка</a>
+  </div>
+</nav>
+
+<!-- ─── Main ────────────────────────────────────────────────────────────── -->
+<main class="main">
+
+  <!-- Hero -->
+  <div class="hero" id="intro">
+    <div class="hero-badge">⚡ Developer Environment</div>
+    <h1>Твоя среда разработки,<br>где угодно.</h1>
+    <p>
+      Полный гайд по настройке окружения: Neovim, Zsh, Tmux, Git и SSH менеджер
+      с TUI интерфейсом. Одна команда — и всё готово на любом Mac или Linux.
+    </p>
+    <div class="hero-install">
+      <span class="prompt">$</span>
+      <span>bash &lt;(curl -sL https://raw.githubusercontent.com/Orange-hanter/dotfiles/main/install.sh)</span>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">1</span><span class="stat-label">команда</span></div>
+      <div class="stat"><span class="stat-num">5</span><span class="stat-label">конфигов</span></div>
+      <div class="stat"><span class="stat-num">Mac + Linux</span><span class="stat-label">платформы</span></div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ─── Что внутри ─────────────────────────────────────────────────── -->
+    <section>
+      <div class="section-header">
+        <div class="section-icon">📦</div>
+        <h2>Что внутри</h2>
+      </div>
+      <p class="lead">Репозиторий содержит конфиги для всех ключевых инструментов и SSH менеджер.</p>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">📝</div>
+          <div class="card-title">Neovim</div>
+          <div class="card-desc">lazy.nvim, LSP, Treesitter, Telescope, Catppuccin</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🐚</div>
+          <div class="card-title">Zsh</div>
+          <div class="card-desc">плагины, fzf, eza, bat, Starship prompt, алиасы</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🖥</div>
+          <div class="card-title">Tmux</div>
+          <div class="card-desc">Catppuccin, TPM, vim-биндинги, сессии</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🌿</div>
+          <div class="card-title">Git</div>
+          <div class="card-desc">delta diff, алиасы, глобальный gitignore</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔑</div>
+          <div class="card-title">sshm</div>
+          <div class="card-desc">CLI + TUI менеджер SSH ключей и аккаунтов</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚙️</div>
+          <div class="card-title">Скрипты</div>
+          <div class="card-desc">системные утилиты в ~/.local/bin</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ─── Установка ──────────────────────────────────────────────────── -->
+    <section id="install">
+      <div class="section-header">
+        <div class="section-icon">⚡</div>
+        <h2>Установка</h2>
+      </div>
+      <p class="lead">Полная установка — одна команда. Скрипт сам определит ОС и сделает всё остальное.</p>
+
+      <h3>Быстрая установка (рекомендуется)</h3>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+          <span class="code-label">terminal</span>
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        </div>
+        <pre><span class="c"># Клонируем и запускаем установщик</span>
+<span class="pr">$</span> git clone https://github.com/Orange-hanter/dotfiles ~/Git/dotfiles
+<span class="pr">$</span> bash ~/Git/dotfiles/install.sh</pre>
+      </div>
+
+      <h3>Что происходит при установке</h3>
+      <ol class="steps">
+        <li class="step">
+          <div class="step-content">
+            <strong>Определение ОС</strong>
+            <p>macOS → Homebrew, Ubuntu/Debian → apt, Arch → pacman, Fedora → dnf</p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-content">
+            <strong>Установка пакетов</strong>
+            <p>neovim, tmux, zsh, git, fzf, ripgrep, fd, bat, eza, go, gh, lazygit и другие</p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-content">
+            <strong>Создание симлинков</strong>
+            <p>Все конфиги линкуются в нужные места. Существующие файлы сохраняются как <code>*.bak</code></p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-content">
+            <strong>Настройка Zsh</strong>
+            <p>Плагины zsh-autosuggestions, zsh-syntax-highlighting, Starship prompt</p>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-content">
+            <strong>Сборка sshm</strong>
+            <p>Go-бинарник устанавливается в <code>~/.local/bin/sshm</code></p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="callout callout-info">
+        <div class="callout-icon">ℹ️</div>
+        <div class="callout-body">
+          <strong>Обновление dotfiles:</strong> запусти <code>make update</code> или <code>scripts/update-all</code>
+          из директории репозитория. Команда подтянет изменения и пересоберёт sshm.
+        </div>
+      </div>
+
+      <h3>Ручная установка отдельных компонентов</h3>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+          <span class="code-label">Makefile targets</span>
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        </div>
+        <pre><span class="c"># Только симлинки (без установки пакетов)</span>
+<span class="pr">$</span> make links
+
+<span class="c"># Только пересобрать sshm</span>
+<span class="pr">$</span> make sshm
+
+<span class="c"># Обновить всё</span>
+<span class="pr">$</span> make update</pre>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ─── Neovim ─────────────────────────────────────────────────────── -->
+    <section id="nvim">
+      <div class="section-header">
+        <div class="section-icon">📝</div>
+        <h2>Neovim</h2>
+      </div>
+      <p class="lead">Конфиг основан на <strong>lazy.nvim</strong> с полным LSP, автодополнением и современным UI. При первом запуске плагины устанавливаются автоматически.</p>
+
+      <h3>Первый запуск</h3>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+          <span class="code-label">terminal</span>
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        </div>
+        <pre><span class="pr">$</span> nvim
+<span class="c"># lazy.nvim bootstraps сам, ждём установки плагинов (~1 мин)
+# После — нажимаем :q для выхода из lazy окна</span></pre>
+      </div>
+
+      <h4>Файловая структура</h4>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+          <span class="code-label">tree</span>
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        </div>
+        <pre>nvim/
+├── init.lua                  <span class="c">← точка входа, настраивает lazy.nvim</span>
+└── lua/
+    ├── config/
+    │   ├── options.lua       <span class="c">← vim.opt настройки</span>
+    │   ├── keymaps.lua       <span class="c">← все биндинги клавиш</span>
+    │   └── autocmds.lua      <span class="c">← автокоманды</span>
+    └── plugins/
+        ├── ui.lua            <span class="c">← тема, statusline, bufferline</span>
+        ├── editor.lua        <span class="c">← telescope, oil, gitsigns, flash</span>
+        └── lsp.lua           <span class="c">← LSP, treesitter, cmp, conform</span></pre>
+      </div>
+
+      <h4>Основные биндинги</h4>
+      <p>Лидер клавиша: <kbd>Space</kbd></p>
+
+      <table class="keybind-table">
+        <thead><tr><th>Комбинация</th><th>Действие</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>Space</kbd> <kbd>ff</kbd></td><td>Найти файл (Telescope)</td></tr>
+          <tr><td><kbd>Space</kbd> <kbd>fg</kbd></td><td>Поиск по содержимому</td></tr>
+          <tr><td><kbd>Space</kbd> <kbd>fb</kbd></td><td>Список буферов</td></tr>
+          <tr><td><kbd>Space</kbd> <kbd>fr</kbd></td><td>Недавние файлы</td></tr>
+          <tr><td><kbd>Space</kbd> <kbd>fe</kbd></td><td>Файловый менеджер (Oil)</td></tr>
+          <tr><td><kbd>Space</kbd> <kbd>gg</kbd></td><td>LazyGit</td></tr>
+          <tr><td><kbd>Space</kbd> <kbd>lr</kbd></td><td>Переименовать (LSP)</td></tr>
+          <tr><td><kbd>Space</kbd> <kbd>la</kbd></td><td>Code action (LSP)</td></tr>
+          <tr><td><kbd>Space</kbd> <kbd>lf</kbd></td><td>Форматирование файла</td></tr>
+          <tr><td><kbd>gd</kbd></td><td>Перейти к определению</td></tr>
+          <tr><td><kbd>K</kbd></td><td>Документация</td></tr>
+          <tr><td><kbd>Space</kbd> <kbd>xx</kbd></td><td>Диагностика (Trouble)</td></tr>
+          <tr><td><kbd>s</kbd></td><td>Flash jump (быстрая навигация)</td></tr>
+          <tr><td><kbd>Ctrl</kbd><kbd>s</kbd></td><td>Сохранить</td></tr>
+          <tr><td><kbd>Shift</kbd><kbd>l</kbd> / <kbd>h</kbd></td><td>Следующий/предыдущий буфер</td></tr>
+          <tr><td><kbd>jk</kbd> / <kbd>kj</kbd></td><td>Выйти из Insert режима</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Установленные LSP серверы</h3>
+      <p>Mason автоматически устанавливает: <span class="tag">gopls</span> <span class="tag">ts_ls</span> <span class="tag">pyright</span> <span class="tag">rust_analyzer</span> <span class="tag">lua_ls</span> <span class="tag">bashls</span> <span class="tag">jsonls</span> <span class="tag">yamlls</span></p>
+
+      <h3>Добавить новый плагин</h3>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+          <span class="code-label">nvim/lua/plugins/editor.lua</span>
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        </div>
+        <pre><span class="c">-- Добавь новый плагин в return {} любого файла в plugins/</span>
+<span class="k">return</span> {
+  <span class="c">-- ... существующие плагины ...</span>
+
+  <span class="c">-- Пример: добавляем markdown preview</span>
+  {
+    <span class="s">"iamcco/markdown-preview.nvim"</span>,
+    <span class="f">build</span> <span class="p">=</span> <span class="s">"cd app && npm install"</span>,
+    <span class="f">ft</span>    <span class="p">=</span> { <span class="s">"markdown"</span> },
+    <span class="f">keys</span>  <span class="p">=</span> {{ <span class="s">"&lt;leader&gt;mp"</span>, <span class="s">"&lt;cmd&gt;MarkdownPreview&lt;cr&gt;"</span> }},
+  },
+}</pre>
+      </div>
+
+      <div class="callout callout-tip">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body">
+          <strong>Команды lazy.nvim:</strong> <code>:Lazy</code> — менеджер плагинов, <code>:Lazy update</code> — обновить, <code>:Lazy clean</code> — удалить неиспользуемые.
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ─── Zsh ────────────────────────────────────────────────────────── -->
+    <section id="zsh">
+      <div class="section-header">
+        <div class="section-icon">🐚</div>
+        <h2>Zsh</h2>
+      </div>
+      <p class="lead">Быстрый, удобный шелл с автодополнением, подсветкой синтаксиса и умными алиасами.</p>
+
+      <h3>Ключевые возможности</h3>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+          <span class="code-label">zsh tricks</span>
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        </div>
+        <pre><span class="c"># fzf: Ctrl+R — поиск по истории команд (интерактивный)</span>
+<span class="pr">$</span> <span class="kw">Ctrl+R</span>
+
+<span class="c"># fzf: Ctrl+T — вставить путь к файлу</span>
+<span class="pr">$</span> cat <span class="kw">Ctrl+T</span>
+
+<span class="c"># fcd — fzf + cd (интерактивная навигация по директориям)</span>
+<span class="pr">$</span> fcd
+
+<span class="c"># Автодополнение при нажатии Tab</span>
+<span class="pr">$</span> git che<span class="kw">Tab</span>   <span class="c">→ git checkout</span>
+
+<span class="c"># AUTO_CD — просто имя директории вместо cd</span>
+<span class="pr">$</span> ~/Git/dotfiles</pre>
+      </div>
+
+      <h4>Алиасы файловой системы</h4>
+      <table class="keybind-table">
+        <thead><tr><th>Алиас</th><th>Команда</th><th>Описание</th></tr></thead>
+        <tbody>
+          <tr><td>ll</td><td>eza -la --icons --git</td><td>Детальный список с иконками</td></tr>
+          <tr><td>lt</td><td>eza --tree --level=2</td><td>Дерево директорий</td></tr>
+          <tr><td>cat</td><td>bat --paging=never</td><td>Просмотр с подсветкой синтаксиса</td></tr>
+          <tr><td>..</td><td>cd ..</td><td>На уровень выше</td></tr>
+          <tr><td>...</td><td>cd ../..</td><td>На два уровня выше</td></tr>
+          <tr><td>mkcd foo</td><td>mkdir -p foo && cd foo</td><td>Создать и войти</td></tr>
+        </tbody>
+      </table>
+
+      <h4>Git алиасы</h4>
+      <table class="keybind-table">
+        <thead><tr><th>Алиас</th><th>Команда</th></tr></thead>
+        <tbody>
+          <tr><td>gs</td><td>git status</td></tr>
+          <tr><td>ga</td><td>git add</td></tr>
+          <tr><td>gc</td><td>git commit</td></tr>
+          <tr><td>gp</td><td>git push</td></tr>
+          <tr><td>gl</td><td>git pull</td></tr>
+          <tr><td>glg</td><td>git log --oneline --graph --decorate</td></tr>
+          <tr><td>lg</td><td>lazygit</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Локальные переопределения</h3>
+      <p>Создай <code>~/.zshrc.local</code> для настроек, специфичных для машины — он подгружается автоматически и не попадает в git.</p>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+          <span class="code-label">~/.zshrc.local</span>
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        </div>
+        <pre><span class="c"># Рабочие настройки (не в git)</span>
+<span class="k">export</span> AWS_PROFILE=<span class="s">"work"</span>
+<span class="k">export</span> KUBECONFIG=<span class="s">"~/.kube/work-config"</span>
+
+<span class="f">alias</span> prod=<span class="s">"sshm connect prod-bastion"</span></pre>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ─── Tmux ───────────────────────────────────────────────────────── -->
+    <section id="tmux">
+      <div class="section-header">
+        <div class="section-icon">🖥</div>
+        <h2>Tmux</h2>
+      </div>
+      <p class="lead">Мультиплексор терминала. Позволяет держать несколько окон и панелей, а сессии сохраняются даже при закрытии терминала.</p>
+
+      <div class="callout callout-info">
+        <div class="callout-icon">⌨️</div>
+        <div class="callout-body">
+          <strong>Префикс</strong> изменён с <code>Ctrl+B</code> на <kbd>Ctrl+A</kbd> — так удобнее для мизинца.
+        </div>
+      </div>
+
+      <h4>Сессии и окна</h4>
+      <table class="keybind-table">
+        <thead><tr><th>Комбинация</th><th>Действие</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>Ctrl+A</kbd> <kbd>c</kbd></td><td>Новое окно</td></tr>
+          <tr><td><kbd>Ctrl+A</kbd> <kbd>Ctrl+L</kbd></td><td>Следующее окно</td></tr>
+          <tr><td><kbd>Ctrl+A</kbd> <kbd>Ctrl+H</kbd></td><td>Предыдущее окно</td></tr>
+          <tr><td><kbd>Ctrl+A</kbd> <kbd>|</kbd></td><td>Разделить вертикально</td></tr>
+          <tr><td><kbd>Ctrl+A</kbd> <kbd>-</kbd></td><td>Разделить горизонтально</td></tr>
+          <tr><td><kbd>Ctrl+A</kbd> <kbd>h/j/k/l</kbd></td><td>Переключаться между панелями</td></tr>
+          <tr><td><kbd>Ctrl+A</kbd> <kbd>H/J/K/L</kbd></td><td>Изменить размер панели</td></tr>
+          <tr><td><kbd>Ctrl+A</kbd> <kbd>x</kbd></td><td>Закрыть панель</td></tr>
+          <tr><td><kbd>Ctrl+A</kbd> <kbd>r</kbd></td><td>Перезагрузить конфиг</td></tr>
+          <tr><td><kbd>Ctrl+A</kbd> <kbd>Enter</kbd></td><td>Режим копирования</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Первый запуск после установки</h3>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+          <span class="code-label">terminal</span>
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        </div>
+        <pre><span class="pr">$</span> tmux
+<span class="c"># Внутри tmux установить плагины:</span>
+<span class="kw">Ctrl+A</span> + <span class="kw">Shift+I</span>   <span class="c">← заглавная I (Install)</span>
+<span class="c"># Плагины скачаются автоматически</span>
+<span class="c"># tmux-continuum будет сохранять сессии каждые 15 минут</span></pre>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ─── Git ────────────────────────────────────────────────────────── -->
+    <section id="git">
+      <div class="section-header">
+        <div class="section-icon">🌿</div>
+        <h2>Git</h2>
+      </div>
+      <p class="lead">Конфиг включает <strong>delta</strong> для красивого diff, автоматический rebase при pull и удобные алиасы.</p>
+
+      <h3>Локальный override</h3>
+      <p>Email в git не хочется хранить в публичном репо. Создай <code>~/.gitconfig.local</code>:</p>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+          <span class="code-label">~/.gitconfig.local</span>
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        </div>
+        <pre>[user]
+  name  = Daniil Akhramiuk
+  email = daniil@example.com
+
+<span class="c"># Для работы другой подписи GPG:</span>
+[user]
+  signingkey = ABCDEF123456</pre>
+      </div>
+
+      <h4>Полезные алиасы из gitconfig</h4>
+      <table class="keybind-table">
+        <thead><tr><th>Алиас</th><th>Что делает</th></tr></thead>
+        <tbody>
+          <tr><td>git undo</td><td>Отменить последний коммит (файлы остаются)</td></tr>
+          <tr><td>git amend</td><td>Дополнить последний коммит без смены сообщения</td></tr>
+          <tr><td>git wip</td><td>Быстрый "work in progress" коммит всего</td></tr>
+          <tr><td>git unwip</td><td>Откатить последний wip коммит</td></tr>
+          <tr><td>git cleanup</td><td>Удалить ветки, вошедшие в main/master</td></tr>
+          <tr><td>git lg</td><td>Красивый граф истории</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ─── sshm intro ─────────────────────────────────────────────────── -->
+    <section id="sshm-intro">
+      <div class="section-header">
+        <div class="section-icon">🔑</div>
+        <h2>sshm — SSH Manager</h2>
+      </div>
+      <p class="lead">Инструмент для управления SSH аккаунтами и ключами. Запомни раз — подключайся всегда.</p>
+
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+          <span class="code-label">все команды sshm</span>
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        </div>
+        <pre><span class="pr">$</span> sshm                  <span class="c">→ TUI интерфейс</span>
+<span class="pr">$</span> sshm add &lt;name&gt;       <span class="c">→ добавить аккаунт + сгенерировать ключ</span>
+<span class="pr">$</span> sshm list             <span class="c">→ список аккаунтов</span>
+<span class="pr">$</span> sshm connect &lt;name&gt;  <span class="c">→ подключиться</span>
+<span class="pr">$</span> sshm key &lt;name&gt;      <span class="c">→ показать публичный ключ</span>
+<span class="pr">$</span> sshm generate &lt;name&gt; <span class="c">→ сгенерировать новый ключ</span>
+<span class="pr">$</span> sshm agent list      <span class="c">→ ключи в ssh-agent</span>
+<span class="pr">$</span> sshm agent add &lt;name&gt;<span class="c">→ загрузить ключ в agent</span>
+<span class="pr">$</span> sshm remove &lt;name&gt;   <span class="c">→ удалить аккаунт</span></pre>
+      </div>
+
+      <h3>Где хранятся данные</h3>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+          <span class="code-label">~/.config/sshm/accounts.toml</span>
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        </div>
+        <pre>[[accounts]]
+name        = <span class="s">"github"</span>
+username    = <span class="s">"git"</span>
+host        = <span class="s">"github.com"</span>
+port        = <span class="n">22</span>
+key_path    = <span class="s">"~/.ssh/github_ed25519"</span>
+description = <span class="s">"GitHub personal"</span>
+tags        = [<span class="s">"personal"</span>]
+
+[[accounts]]
+name        = <span class="s">"prod"</span>
+username    = <span class="s">"ec2-user"</span>
+host        = <span class="s">"prod.example.com"</span>
+key_path    = <span class="s">"~/.ssh/prod_ed25519"</span>
+jump_host   = <span class="s">"bastion.example.com"</span>
+tags        = [<span class="s">"work"</span>, <span class="s">"aws"</span>]</pre>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ─── sshm add ──────────────────────────────────────────────────── -->
+    <section id="sshm-add">
+      <div class="section-header">
+        <div class="section-icon">➕</div>
+        <h2>Добавление аккаунта</h2>
+      </div>
+      <p class="lead">При добавлении аккаунта <code>sshm</code> автоматически генерирует Ed25519 ключ — самый современный и безопасный алгоритм.</p>
+
+      <h3>GitHub</h3>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+          <span class="code-label">terminal</span>
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        </div>
+        <pre><span class="pr">$</span> sshm add github --host github.com --user git
+
+<span class="ok">Generating ed25519 key pair at ~/.ssh/github_ed25519...</span>
+
+<span class="ok">Public key:</span>
+<span class="s">ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA... git@github.com</span>
+
+<span class="ok">Account "github" added.</span>
+  Host: git@github.com
+  Key:  ~/.ssh/github_ed25519
+
+Connect with:  sshm connect github</pre>
+      </div>
+
+      <div class="callout callout-tip">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body">
+          После создания добавь публичный ключ на GitHub:<br>
+          <strong>Settings → SSH and GPG keys → New SSH key</strong><br>
+          Или скопируй одной командой: <code>sshm key github --copy</code>
+        </div>
+      </div>
+
+      <h3>Рабочий сервер</h3>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+          <span class="code-label">terminal</span>
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        </div>
+        <pre><span class="c"># Нестандартный порт</span>
+<span class="pr">$</span> sshm add myserver \
+    <span class="kw">--host</span> 1.2.3.4 \
+    <span class="kw">--user</span> ubuntu \
+    <span class="kw">--port</span> 2222 \
+    <span class="kw">--desc</span> <span class="s">"My VPS"</span> \
+    <span class="kw">--tags</span> personal,vps</pre>
+      </div>
+
+      <h3>Через бастион (jump host)</h3>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+          <span class="code-label">terminal</span>
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        </div>
+        <pre><span class="c"># prod доступен только через bastion</span>
+<span class="pr">$</span> sshm add prod \
+    <span class="kw">--host</span> prod.internal.example.com \
+    <span class="kw">--user</span> deploy \
+    <span class="kw">--jump</span> bastion.example.com \
+    <span class="kw">--tags</span> work,aws</pre>
+      </div>
+
+      <h3>Типы ключей</h3>
+      <table class="keybind-table">
+        <thead><tr><th>Тип</th><th>Флаг</th><th>Рекомендуется</th></tr></thead>
+        <tbody>
+          <tr><td>Ed25519</td><td><code>--type ed25519</code> (по умолчанию)</td><td>✅ Для всего нового</td></tr>
+          <tr><td>RSA 4096</td><td><code>--type rsa4096</code></td><td>⚠️ Если сервер не поддерживает Ed25519</td></tr>
+          <tr><td>ECDSA</td><td><code>--type ecdsa</code></td><td>⚠️ Редко нужен</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ─── sshm keys ─────────────────────────────────────────────────── -->
+    <section id="sshm-keys">
+      <div class="section-header">
+        <div class="section-icon">🗝</div>
+        <h2>Работа с ключами</h2>
+      </div>
+
+      <h3>Получить публичный ключ</h3>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+          <span class="code-label">terminal</span>
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        </div>
+        <pre><span class="c"># Показать публичный ключ с деталями</span>
+<span class="pr">$</span> sshm key github
+Account:     github
+Host:        git@github.com
+Key file:    ~/.ssh/github_ed25519
+Fingerprint: 256 SHA256:AbCdEfG... git@github.com (ED25519)
+
+Public key:
+<span class="s">ssh-ed25519 AAAAC3Nza...</span>
+
+<span class="c"># Скопировать в буфер обмена</span>
+<span class="pr">$</span> sshm key github <span class="kw">--copy</span>
+<span class="ok">Public key copied to clipboard.</span>
+
+<span class="c"># Только ключ, без decoration (для pipe)</span>
+<span class="pr">$</span> sshm key github <span class="kw">--raw</span>
+ssh-ed25519 AAAAC3Nza...
+
+<span class="c"># Вывод для GitHub с подсказками</span>
+<span class="pr">$</span> sshm key github <span class="kw">--github</span></pre>
+      </div>
+
+      <h3>Скопировать ключ на сервер</h3>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+          <span class="code-label">terminal</span>
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        </div>
+        <pre><span class="c"># Стандартный способ через ssh-copy-id</span>
+<span class="pr">$</span> ssh-copy-id -i ~/.ssh/myserver_ed25519.pub ubuntu@1.2.3.4
+
+<span class="c"># Если ssh-copy-id недоступен — вручную</span>
+<span class="pr">$</span> sshm key myserver <span class="kw">--raw</span> | ssh ubuntu@1.2.3.4 \
+    "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"</pre>
+      </div>
+
+      <h3>Перегенерировать ключ</h3>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+          <span class="code-label">terminal</span>
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        </div>
+        <pre><span class="c"># Сгенерировать новый ключ для существующего аккаунта</span>
+<span class="pr">$</span> sshm generate github <span class="kw">--force</span>
+<span class="ok">Generating ed25519 key at ~/.ssh/github_ed25519...</span>
+<span class="ok">Key generated successfully!</span>
+
+Add to server: ssh-copy-id -i ~/.ssh/github_ed25519.pub git@github.com</pre>
+      </div>
+
+      <div class="callout callout-warn">
+        <div class="callout-icon">⚠️</div>
+        <div class="callout-body">
+          После перегенерации ключа не забудь обновить публичный ключ на всех серверах и сервисах (GitHub, GitLab и т.д.), иначе подключение перестанет работать.
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ─── sshm connect ───────────────────────────────────────────────── -->
+    <section id="sshm-connect">
+      <div class="section-header">
+        <div class="section-icon">🔌</div>
+        <h2>Подключение</h2>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+          <span class="code-label">terminal</span>
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        </div>
+        <pre><span class="c"># Подключиться к аккаунту</span>
+<span class="pr">$</span> sshm connect github
+<span class="pr">$</span> sshm ssh myserver     <span class="c">← alias</span>
+<span class="pr">$</span> sshm c prod           <span class="c">← короткий alias</span>
+
+<span class="c"># Посмотреть ssh команду без выполнения</span>
+<span class="pr">$</span> sshm connect prod <span class="kw">--dry-run</span>
+ssh -i ~/.ssh/prod_ed25519 -J bastion.example.com deploy@prod.internal.example.com</pre>
+      </div>
+
+      <div class="callout callout-tip">
+        <div class="callout-icon">💡</div>
+        <div class="callout-body">
+          <strong>--dry-run</strong> удобен для отладки и для создания алиасов в zsh:
+          <code>alias prod='sshm connect prod'</code>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ─── sshm agent ────────────────────────────────────────────────── -->
+    <section id="sshm-agent">
+      <div class="section-header">
+        <div class="section-icon">👤</div>
+        <h2>SSH Agent</h2>
+      </div>
+      <p class="lead">SSH agent хранит расшифрованные ключи в памяти, чтобы не вводить пароль каждый раз.</p>
+
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+          <span class="code-label">terminal</span>
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        </div>
+        <pre><span class="c"># Посмотреть загруженные ключи</span>
+<span class="pr">$</span> sshm agent list
+Keys in ssh-agent (2):
+  256 SHA256:AbC... github_ed25519 (ED25519)
+  256 SHA256:XyZ... myserver_ed25519 (ED25519)
+
+<span class="c"># Загрузить ключ аккаунта в agent</span>
+<span class="pr">$</span> sshm agent add github
+<span class="ok">Key for "github" added to ssh-agent.</span>
+
+<span class="c"># Выгрузить ключ из agent</span>
+<span class="pr">$</span> sshm agent remove github</pre>
+      </div>
+
+      <div class="callout callout-info">
+        <div class="callout-icon">ℹ️</div>
+        <div class="callout-body">
+          <strong>Agent запускается автоматически</strong> при открытии нового шелла (через <code>.zshrc</code>).
+          Ключи сохраняются на время сессии. После перезагрузки — нужно добавлять снова, или использовать <code>ssh-add -K</code> на macOS (Keychain).
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ─── sshm TUI ───────────────────────────────────────────────────── -->
+    <section id="sshm-tui">
+      <div class="section-header">
+        <div class="section-icon">🎨</div>
+        <h2>TUI интерфейс</h2>
+      </div>
+      <p class="lead">Запусти <code>sshm</code> без аргументов, чтобы открыть интерактивный TUI.</p>
+
+      <!-- TUI preview -->
+      <div class="tui-preview">
+        <div class="tui-header">  SSH Manager</div>
+        <div class="tui-body">
+          <div class="tui-list">
+            <div class="tui-item selected">
+              <div class="tui-item-name">github</div>
+              <div class="tui-item-sub">git@github.com</div>
+            </div>
+            <div class="tui-item">
+              <div class="tui-item-name">myserver</div>
+              <div class="tui-item-sub">ubuntu@1.2.3.4</div>
+            </div>
+            <div class="tui-item">
+              <div class="tui-item-name">prod</div>
+              <div class="tui-item-sub">deploy@prod.internal</div>
+            </div>
+            <div class="tui-item">
+              <div class="tui-item-name">staging</div>
+              <div class="tui-item-sub">ubuntu@staging.example</div>
+            </div>
+          </div>
+          <div class="tui-detail">
+            <div class="tui-detail-title">  github</div>
+            <div class="tui-field"><span class="tui-label">Host:</span><span class="tui-val">github.com</span></div>
+            <div class="tui-field"><span class="tui-label">User:</span><span class="tui-val">git</span></div>
+            <div class="tui-field"><span class="tui-label">Port:</span><span class="tui-val">22</span></div>
+            <div class="tui-field"><span class="tui-label">Key:</span><span class="tui-val">~/.ssh/github_ed25519</span></div>
+            <br>
+            <div class="tui-field"><span class="tui-label">Fingerprint:</span></div>
+            <div class="tui-dim">SHA256:AbCdEfGhIjKlMn...</div>
+            <br>
+            <div class="tui-dim">ssh command:</div>
+            <div style="color: var(--pink); font-size: 0.78rem;">ssh -i ~/.ssh/github_ed25519 git@github.com</div>
+          </div>
+        </div>
+        <div class="tui-footer">
+          <span><span class="tui-key">enter</span> connect</span>
+          <span><span class="tui-key">y</span> copy key</span>
+          <span><span class="tui-key">a</span> add to agent</span>
+          <span><span class="tui-key">d</span> delete</span>
+          <span><span class="tui-key">/</span> filter</span>
+          <span><span class="tui-key">q</span> quit</span>
+        </div>
+      </div>
+
+      <h4>Управление в TUI</h4>
+      <table class="keybind-table">
+        <thead><tr><th>Клавиша</th><th>Действие</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>↑</kbd> <kbd>↓</kbd> / <kbd>k</kbd> <kbd>j</kbd></td><td>Навигация по списку</td></tr>
+          <tr><td><kbd>Enter</kbd> / <kbd>c</kbd></td><td>Подключиться к аккаунту</td></tr>
+          <tr><td><kbd>y</kbd></td><td>Скопировать публичный ключ в буфер</td></tr>
+          <tr><td><kbd>a</kbd></td><td>Добавить ключ в ssh-agent</td></tr>
+          <tr><td><kbd>d</kbd></td><td>Удалить аккаунт</td></tr>
+          <tr><td><kbd>/</kbd></td><td>Фильтрация по имени/хосту</td></tr>
+          <tr><td><kbd>q</kbd> / <kbd>Ctrl+C</kbd></td><td>Выйти</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ─── Упражнения ────────────────────────────────────────────────── -->
+    <section id="exercises">
+      <div class="section-header">
+        <div class="section-icon">💪</div>
+        <h2>Упражнения</h2>
+      </div>
+      <p class="lead">Практические задания для закрепления. Нажми на упражнение, чтобы развернуть.</p>
+
+      <!-- Exercise 1 -->
+      <div class="exercise" onclick="toggleExercise(this)">
+        <div class="exercise-header">
+          <div class="exercise-num">1</div>
+          <div class="exercise-title">Установка: развернуть dotfiles на новой машине</div>
+          <div class="exercise-chevron">▼</div>
+        </div>
+        <div class="exercise-body">
+          <p class="exercise-task">
+            Представь, что ты получил новый Mac или Linux сервер. Задача: установить все dotfiles одной командой и проверить, что всё работает.
+          </p>
+          <button class="hint-btn" onclick="showHint(event, this)">💡 Подсказка</button>
+          <div class="hint">
+            Используй git clone + install.sh. После установки проверь, что симлинки созданы командой <code>ls -la ~/.config/nvim</code>
+          </div>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+              <span class="code-label">решение</span>
+              <button class="copy-btn" onclick="copyCode(this)">copy</button>
+            </div>
+            <pre><span class="pr">$</span> git clone https://github.com/Orange-hanter/dotfiles ~/Git/dotfiles
+<span class="pr">$</span> bash ~/Git/dotfiles/install.sh
+
+<span class="c"># Проверяем симлинки</span>
+<span class="pr">$</span> ls -la ~/.config/nvim
+<span class="c"># Должно показать: ~/.config/nvim -> ~/Git/dotfiles/nvim</span>
+
+<span class="pr">$</span> ls -la ~/.zshrc
+<span class="c"># Должно показать: ~/.zshrc -> ~/Git/dotfiles/zsh/.zshrc</span>
+
+<span class="c"># Перезапустить шелл</span>
+<span class="pr">$</span> exec zsh</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exercise 2 -->
+      <div class="exercise" onclick="toggleExercise(this)">
+        <div class="exercise-header">
+          <div class="exercise-num">2</div>
+          <div class="exercise-title">sshm: добавить GitHub и скопировать ключ</div>
+          <div class="exercise-chevron">▼</div>
+        </div>
+        <div class="exercise-body">
+          <p class="exercise-task">
+            Добавь аккаунт GitHub в sshm, сгенерируй Ed25519 ключ и скопируй публичный ключ в буфер обмена для добавления в GitHub Settings.
+          </p>
+          <button class="hint-btn" onclick="showHint(event, this)">💡 Подсказка</button>
+          <div class="hint">
+            При <code>sshm add</code> без флага <code>--key</code> ключ генерируется автоматически. Потом используй <code>sshm key --copy</code>.
+          </div>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+              <span class="code-label">решение</span>
+              <button class="copy-btn" onclick="copyCode(this)">copy</button>
+            </div>
+            <pre><span class="c"># Шаг 1: Добавляем аккаунт (ключ создаётся автоматически)</span>
+<span class="pr">$</span> sshm add github --host github.com --user git --desc "GitHub personal"
+
+<span class="c"># Шаг 2: Смотрим публичный ключ</span>
+<span class="pr">$</span> sshm key github
+
+<span class="c"># Шаг 3: Копируем в буфер</span>
+<span class="pr">$</span> sshm key github --copy
+
+<span class="c"># Шаг 4: Открываем GitHub Settings → SSH keys и вставляем</span>
+<span class="c"># Шаг 5: Проверяем подключение</span>
+<span class="pr">$</span> sshm connect github
+<span class="ok">Hi Orange-hanter! You've successfully authenticated...</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exercise 3 -->
+      <div class="exercise" onclick="toggleExercise(this)">
+        <div class="exercise-header">
+          <div class="exercise-num">3</div>
+          <div class="exercise-title">sshm: настроить несколько серверов с тегами</div>
+          <div class="exercise-chevron">▼</div>
+        </div>
+        <div class="exercise-body">
+          <p class="exercise-task">
+            Добавь три аккаунта: staging, prod и bastion. Prod должен подключаться через bastion. Тегни prod и staging тегом "work". Проверь фильтрацию по тегу.
+          </p>
+          <button class="hint-btn" onclick="showHint(event, this)">💡 Подсказка</button>
+          <div class="hint">
+            Для jump host используй флаг <code>--jump</code>. Фильтрация: <code>sshm list --tag work</code>
+          </div>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+              <span class="code-label">решение</span>
+              <button class="copy-btn" onclick="copyCode(this)">copy</button>
+            </div>
+            <pre><span class="pr">$</span> sshm add bastion \
+    --host bastion.example.com \
+    --user ubuntu \
+    --tags work
+
+<span class="pr">$</span> sshm add staging \
+    --host staging.example.com \
+    --user deploy \
+    --tags work,staging
+
+<span class="pr">$</span> sshm add prod \
+    --host prod.example.com \
+    --user deploy \
+    --jump bastion.example.com \
+    --tags work,prod
+
+<span class="c"># Проверяем</span>
+<span class="pr">$</span> sshm list --tag work
+NAME      HOST                    KEY
+──────────────────────────────────────────
+bastion   ubuntu@bastion.example  ✓ ...
+staging   deploy@staging.example  ✓ ...
+prod      deploy@prod.example     ✓ ...
+
+<span class="c"># Посмотреть команду для prod (с jump)</span>
+<span class="pr">$</span> sshm connect prod --dry-run
+ssh -i ~/.ssh/prod_ed25519 -J bastion.example.com deploy@prod.example.com</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exercise 4 -->
+      <div class="exercise" onclick="toggleExercise(this)">
+        <div class="exercise-header">
+          <div class="exercise-num">4</div>
+          <div class="exercise-title">Neovim: открыть файл и найти текст</div>
+          <div class="exercise-chevron">▼</div>
+        </div>
+        <div class="exercise-body">
+          <p class="exercise-task">
+            Открой Neovim, найди файл в репозитории через Telescope, а затем поищи текст "account" во всём проекте. Отредактируй строку и сохрани.
+          </p>
+          <button class="hint-btn" onclick="showHint(event, this)">💡 Подсказка</button>
+          <div class="hint">
+            Space+ff — найти файл, Space+fg — поиск по тексту, Ctrl+s — сохранить, :wq — выйти.
+          </div>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+              <span class="code-label">последовательность</span>
+            </div>
+            <pre><span class="pr">$</span> cd ~/Git/dotfiles && nvim
+
+<span class="c"># В nvim:</span>
+<span class="kw">Space + ff</span>     <span class="c">→ поиск файла, введи "accounts.toml"</span>
+<span class="kw">Space + fg</span>     <span class="c">→ поиск текста, введи "account"</span>
+
+<span class="c"># Выбираем файл Enter, редактируем</span>
+<span class="kw">i</span>              <span class="c">→ войти в Insert режим</span>
+<span class="c">... редактируем ...</span>
+<span class="kw">Ctrl + S</span>       <span class="c">→ сохранить</span>
+<span class="kw">Space + q</span>      <span class="c">→ закрыть</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exercise 5 -->
+      <div class="exercise" onclick="toggleExercise(this)">
+        <div class="exercise-header">
+          <div class="exercise-num">5</div>
+          <div class="exercise-title">Tmux: рабочее окружение с несколькими панелями</div>
+          <div class="exercise-chevron">▼</div>
+        </div>
+        <div class="exercise-body">
+          <p class="exercise-task">
+            Создай tmux сессию для работы с dotfiles: одна панель — nvim, вторая — терминал для команд, третья — lazygit. Сохрани сессию.
+          </p>
+          <button class="hint-btn" onclick="showHint(event, this)">💡 Подсказка</button>
+          <div class="hint">
+            Ctrl+A+| делит вертикально, Ctrl+A+- горизонтально. Ctrl+A+h/l переключает между панелями.
+          </div>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+              <span class="code-label">последовательность</span>
+            </div>
+            <pre><span class="pr">$</span> tmux new -s dotfiles
+<span class="pr">$</span> cd ~/Git/dotfiles
+
+<span class="c"># Разделяем экран</span>
+<span class="kw">Ctrl+A + |</span>     <span class="c">→ разделить вертикально</span>
+<span class="kw">Ctrl+A + -</span>     <span class="c">→ разделить правую панель горизонтально</span>
+
+<span class="c"># В левой панели открываем nvim</span>
+<span class="kw">Ctrl+A + h</span>     <span class="c">→ переключиться в левую панель</span>
+<span class="pr">$</span> nvim .
+
+<span class="c"># В правой верхней — терминал (уже открыт)</span>
+<span class="kw">Ctrl+A + l</span>     <span class="c">→ в правую</span>
+
+<span class="c"># В правой нижней — lazygit</span>
+<span class="kw">Ctrl+A + j</span>     <span class="c">→ вниз</span>
+<span class="pr">$</span> lazygit</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exercise 6 -->
+      <div class="exercise" onclick="toggleExercise(this)">
+        <div class="exercise-header">
+          <div class="exercise-num">6</div>
+          <div class="exercise-title">Расширенное: добавить свой алиас в dotfiles</div>
+          <div class="exercise-chevron">▼</div>
+        </div>
+        <div class="exercise-body">
+          <p class="exercise-task">
+            Добавь алиас <code>dotf</code> в <code>zsh/.zshrc</code>, который переходит в директорию dotfiles и открывает nvim. Закоммить изменение.
+          </p>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+              <span class="code-label">решение</span>
+              <button class="copy-btn" onclick="copyCode(this)">copy</button>
+            </div>
+            <pre><span class="c"># Открываем .zshrc в nvim</span>
+<span class="pr">$</span> nvim ~/Git/dotfiles/zsh/.zshrc
+
+<span class="c"># В секцию алиасов добавляем:</span>
+<span class="f">alias</span> dotf=<span class="s">'cd ~/Git/dotfiles && nvim .'</span>
+
+<span class="c"># Сохраняем и перезагружаем шелл</span>
+<span class="pr">$</span> exec zsh
+
+<span class="c"># Тестируем</span>
+<span class="pr">$</span> dotf
+
+<span class="c"># Коммитим</span>
+<span class="pr">$</span> cd ~/Git/dotfiles
+<span class="pr">$</span> git add zsh/.zshrc
+<span class="pr">$</span> git commit -m "zsh: add dotf alias"
+<span class="pr">$</span> git push</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ─── Шпаргалка ─────────────────────────────────────────────────── -->
+    <section id="cheatsheet">
+      <div class="section-header">
+        <div class="section-icon">📋</div>
+        <h2>Шпаргалка</h2>
+      </div>
+
+      <h3>sshm</h3>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+          <span class="code-label">sshm cheatsheet</span>
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        </div>
+        <pre>sshm                                          <span class="c"># TUI</span>
+sshm add NAME --host HOST --user USER         <span class="c"># добавить + сгенерировать ключ</span>
+sshm list / sshm list -v / --tag work         <span class="c"># список</span>
+sshm connect NAME / sshm c NAME               <span class="c"># подключиться</span>
+sshm connect NAME --dry-run                   <span class="c"># показать команду</span>
+sshm key NAME                                 <span class="c"># показать публичный ключ</span>
+sshm key NAME --copy                          <span class="c"># скопировать</span>
+sshm key NAME --raw                           <span class="c"># только ключ (для pipe)</span>
+sshm generate NAME --type ed25519/rsa4096     <span class="c"># перегенерировать</span>
+sshm agent list / add NAME / remove NAME      <span class="c"># управление agent</span>
+sshm remove NAME                              <span class="c"># удалить аккаунт</span></pre>
+      </div>
+
+      <h3>Neovim (Space = лидер)</h3>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+          <span class="code-label">nvim cheatsheet</span>
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        </div>
+        <pre>Space ff   найти файл          Space fg   grep по проекту
+Space fb   буферы              Space fr   недавние файлы
+Space fe   файловый менеджер   Space gg   LazyGit
+Space lr   rename (LSP)        Space la   code action
+Space lf   форматирование      Space xx   диагностика
+gd         go to definition    K          документация
+Shift+L/H  следующий/пред буфер
+s          flash jump           jk / kj   выйти из Insert
+Ctrl+S     сохранить</pre>
+      </div>
+
+      <h3>Tmux (prefix = Ctrl+A)</h3>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+          <span class="code-label">tmux cheatsheet</span>
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        </div>
+        <pre>prefix c      новое окно       prefix |      split вертикально
+prefix -      split горизонт   prefix h/j/k/l переключение панелей
+prefix Ctrl+L следующее окно   prefix Ctrl+H  предыдущее окно
+prefix r      reload конфиг    prefix x       закрыть панель
+prefix Enter  copy mode        prefix Shift+I установить плагины</pre>
+      </div>
+
+      <h3>Обновить dotfiles</h3>
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div></div>
+          <span class="code-label">update</span>
+          <button class="copy-btn" onclick="copyCode(this)">copy</button>
+        </div>
+        <pre><span class="pr">$</span> make update         <span class="c"># git pull + rebuild sshm</span>
+<span class="pr">$</span> make sshm           <span class="c"># только пересобрать sshm</span>
+<span class="pr">$</span> make links          <span class="c"># пересоздать все симлинки</span></pre>
+      </div>
+    </section>
+
+  </div><!-- .content -->
+</main>
+
+<!-- ─── JavaScript ────────────────────────────────────────────────────────── -->
+<script>
+// Progress bar
+window.addEventListener('scroll', () => {
+  const main  = document.querySelector('.main');
+  const total = document.documentElement.scrollHeight - window.innerHeight;
+  const pct   = (window.scrollY / total) * 100;
+  document.getElementById('progress').style.width = pct + '%';
+});
+
+// Active nav link
+const sections = document.querySelectorAll('section, .hero');
+const navLinks = document.querySelectorAll('.nav-link');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { threshold: 0.25, rootMargin: '-60px 0px -60% 0px' });
+
+sections.forEach(s => { if (s.id) observer.observe(s); });
+
+// Copy code
+function copyCode(btn) {
+  const pre = btn.closest('.code-block').querySelector('pre');
+  const text = pre.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'copy';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+
+// Exercise toggle
+function toggleExercise(el) {
+  el.classList.toggle('open');
+}
+
+// Hint toggle
+function showHint(event, btn) {
+  event.stopPropagation();
+  const hint = btn.nextElementSibling;
+  hint.classList.toggle('visible');
+  btn.textContent = hint.classList.contains('visible') ? '🙈 Скрыть' : '💡 Подсказка';
+}
+</script>
+</body>
+</html>
